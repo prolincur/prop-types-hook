@@ -7,27 +7,20 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 // Wrapper
-const withPropsValidation =
-  (hook) =>
-  (props = {}) => {
-    // eslint-disable-next-line react/forbid-foreign-prop-types
-    const { propTypes = {}, defaultProps = {}, name = '' } = hook
+const withPropTypes = (hook, propTypes) => {
+  if (process.env.NODE_ENV === 'production') return hook
 
-    React.useLayoutEffect(() => {
-      // Validate the props
-      if (propTypes) PropTypes.checkPropTypes(propTypes, props, 'prop', name)
-    }, [name, propTypes, props])
+  // eslint-disable-next-line react/forbid-foreign-prop-types
+  const resolved = propTypes ?? hook.propTypes ?? {}
+  const { name = '' } = hook
 
-    const finalProps = React.useMemo(() => {
-      if (!defaultProps) return props
-      // Apply default props
-      return {
-        ...defaultProps,
-        ...props,
-      }
-    }, [defaultProps, props])
+  return (props = {}) => {
+    React.useEffect(() => {
+      PropTypes.checkPropTypes(resolved, props, 'prop', name)
+    }, [props])
 
-    return hook(finalProps)
+    return hook(props)
   }
+}
 
-export { withPropsValidation }
+export { withPropTypes }

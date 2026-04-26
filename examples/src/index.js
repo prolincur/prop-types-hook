@@ -2,32 +2,17 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import ReactDOM from 'react-dom/client'
 import './index.css'
-import { withPropsValidation } from 'prop-types-hook'
+import { withPropTypes } from 'prop-types-hook'
 
-const useMyHook = (props) => {
-  const { oneProp, twoProp } = props
-
-  const result = React.useMemo(() => {
-    return {
-      ...oneProp,
-      ...twoProp,
-    }
-  }, [oneProp, twoProp])
-
-  return result
-}
-
-useMyHook.propTypes = {
-  oneProp: PropTypes.object,
-  twoProp: PropTypes.object,
-}
-
-useMyHook.defaultProps = {
-  oneProp: { a: 1 },
-  twoProp: { b: 2 },
-}
-
-const useHook = withPropsValidation(useMyHook)
+const useHook = withPropTypes(
+  ({ oneProp = { a: 1 }, twoProp = { b: 2 } } = {}) => {
+    return React.useMemo(() => ({ ...oneProp, ...twoProp }), [oneProp, twoProp])
+  },
+  {
+    oneProp: PropTypes.object,
+    twoProp: PropTypes.object,
+  }
+)
 
 function App() {
   const values = useHook()
