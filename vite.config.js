@@ -1,6 +1,6 @@
 /* eslint-disable import/no-extraneous-dependencies */
 /*
- * Copyright (c) 2020-24 Prolincur Technologies LLP.
+ * Copyright (c) 2020-26 Prolincur Technologies LLP.
  * All Rights Reserved.
  */
 
@@ -8,7 +8,6 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import macrosPlugin from 'vite-plugin-babel-macros'
 import dts from 'vite-plugin-dts'
-import cssInjectedByJsPlugin from 'vite-plugin-css-injected-by-js'
 import banner from 'vite-plugin-banner'
 import { resolve } from 'path'
 import json from './package.json'
@@ -18,9 +17,8 @@ export default defineConfig({
     react(),
     macrosPlugin(),
     dts({ include: ['src'] }),
-    cssInjectedByJsPlugin(),
     banner(
-      'Copyright (c) 2020-24 Prolincur Technologies LLP.\nAll Rights Reserved.\n\n' +
+      'Copyright (c) 2020-26 Prolincur Technologies LLP.\nAll Rights Reserved.\n\n' +
         'This file is NOT for redistribution, its part of larger software provided by Prolincur.\n' +
         'The Terms of Service of consuming Prolincur software is located at:\n\n' +
         '       https://www.prolincur.com/policies/terms/ \n\n' +
